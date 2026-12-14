@@ -468,7 +468,7 @@ const ManageJobsPage = async ({
   }
 
   return (
-    <main className="mx-auto min-h-screen w-full max-w-[1400px] min-w-0 overflow-x-clip rounded-2xl bg-[#F8F7F3] px-4 py-6 font-[family-name:var(--font-space-mono)] sm:px-6 lg:px-8 lg:py-8 dark:bg-[#191A1E]">
+    <main className="mx-auto min-h-screen w-full max-w-[1400px] min-w-0 overflow-x-clip bg-[#F8F7F3] px-4 py-6 font-[family-name:var(--font-space-mono)] sm:px-6 lg:px-8 lg:py-8 dark:bg-[#191A1E]">
       {/* Page Header */}
       <div className="flex min-w-0 flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
