@@ -1,4 +1,5 @@
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"
+const BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"
 
 // Get all jobs
 export const getJobs = async () => {
@@ -11,6 +12,21 @@ export const getJobs = async () => {
   }
 
   return res.json()
+}
+
+// Get a single job by ID
+export const getJobById = async (id: string) => {
+  const res = await fetch(`${BASE_URL}/jobs/${id}`, {
+    cache: "no-store",
+  })
+
+  const data = await res.json()
+
+  if (!res.ok) {
+    throw new Error(data.message || "Failed to fetch job details")
+  }
+
+  return data
 }
 
 // Update job

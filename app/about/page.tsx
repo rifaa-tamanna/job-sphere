@@ -1,16 +1,29 @@
-"use client"
 
+import Link from "next/link"
 import {
   ArrowUpRight,
   BriefcaseBusiness,
-  Building2,
   Globe2,
   Target,
   Users,
   Zap,
 } from "lucide-react"
-import Link from "next/link"
 
+// Animated background stars
+const stars = [
+  { top: "18%", left: "8%", size: 3, delay: "0s" },
+  { top: "32%", left: "15%", size: 2, delay: "1.2s" },
+  { top: "64%", left: "5%", size: 2, delay: "0.6s" },
+  { top: "78%", left: "12%", size: 3, delay: "1.8s" },
+  { top: "24%", left: "88%", size: 2, delay: "0.9s" },
+  { top: "46%", left: "93%", size: 3, delay: "2.1s" },
+  { top: "72%", left: "85%", size: 2, delay: "0.3s" },
+  { top: "86%", left: "78%", size: 2, delay: "1.5s" },
+  { top: "90%", left: "46%", size: 3, delay: "1.1s" },
+  { top: "12%", left: "52%", size: 2, delay: "2.4s" },
+]
+
+// Statistics
 const stats = [
   { value: "50K+", label: "Active Job Listings" },
   { value: "12K+", label: "Companies Hiring" },
@@ -18,6 +31,7 @@ const stats = [
   { value: "40+", label: "Countries Reached" },
 ]
 
+// Features
 const features = [
   {
     icon: Target,
@@ -46,32 +60,43 @@ export default function AboutUs() {
   return (
     <section
       id="about"
-      className="relative isolate overflow-hidden border-b border-[#D6D4CE] bg-[#F8F7F3] py-24 dark:border-[#383A40] dark:bg-[#0E0F12]"
+      className="relative isolate overflow-hidden border-b border-[#D6D4CE] bg-[#F8F7F3] dark:border-[#383A40] dark:bg-[#0E0F12]"
     >
-      {/* Background effects */}
+      {/* Background glow + animated stars */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="absolute top-20 -left-40 h-80 w-80 rounded-full bg-[#24252A]/[0.035] blur-3xl dark:bg-white/[0.035]" />
-        <div className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#24252A]/[0.045] blur-3xl dark:bg-white/[0.04]" />
+        {/* Top glow */}
+        <div className="absolute left-1/2 top-[-140px] h-[380px] w-[780px] -translate-x-1/2 rounded-full bg-[#24252A]/5 blur-3xl dark:bg-white/5" />
 
-        <div
-          className="absolute inset-0 opacity-[0.025] dark:opacity-[0.035]"
-          style={{
-            backgroundImage: "radial-gradient(#777980 1px, transparent 1px)",
-            backgroundSize: "32px 32px",
-          }}
-        />
+        {/* Bottom glow */}
+        <div className="absolute bottom-[-220px] left-1/2 h-[420px] w-[960px] -translate-x-1/2 rounded-full bg-[#24252A]/[0.07] blur-3xl dark:bg-white/[0.08]" />
+
+        {/* Stars */}
+        {stars.map((star, index) => (
+          <span
+            key={index}
+            className="absolute rounded-full bg-[#24252A]/20 dark:bg-white/30"
+            style={{
+              top: star.top,
+              left: star.left,
+              height: star.size,
+              width: star.size,
+              animation: `hero-pulse 3.5s ease-in-out ${star.delay} infinite`,
+            }}
+          />
+        ))}
       </div>
 
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+
         {/* Section heading */}
         <div className="mb-16">
           <div className="mb-7 flex max-w-2xl items-center gap-4">
             <span className="h-px flex-1 bg-[#D6D4CE] dark:bg-[#414249]" />
 
-            <span className="rounded-full border border-[#D6D4CE] bg-white px-4 py-2 font-[family-name:var(--font-space-mono)] text-[11px] font-bold tracking-wider text-[#565860] dark:border-[#44464B] dark:bg-[#191A1E] dark:text-[#C5C2B9]">
+            <span className="shrink-0 rounded-full border border-[#D6D4CE] bg-white px-4 py-2 font-[family-name:var(--font-space-mono)] text-[11px] font-bold tracking-wider text-[#565860] dark:border-[#44464B] dark:bg-[#191A1E] dark:text-[#C5C2B9]">
               ABOUT JOBSPHERE
             </span>
 
@@ -79,27 +104,30 @@ export default function AboutUs() {
           </div>
 
           <div className="grid gap-8 lg:grid-cols-2 lg:items-end">
-            <h2 className="max-w-2xl text-[38px] leading-[1.08] font-bold tracking-[-2px] text-[#24252A] sm:text-[52px] lg:text-[60px] dark:text-[#F1EEE6]">
+            <h2 className="max-w-2xl text-[38px] font-bold leading-[1.08] tracking-[-2px] text-[#24252A] sm:text-[52px] lg:text-[60px] dark:text-[#F1EEE6]">
               More Than Just a{" "}
               <span className="text-[#888A91] dark:text-[#85878F]">
                 Job Board.
               </span>
-              <br />A Better Way Forward.
+              <br />
+              A Better Way Forward.
             </h2>
 
-            <p className="max-w-xl text-[15px] leading-8 text-[#777980] sm:text-base lg:pb-2 dark:text-[#A5A5A2]">
-              At JobSphere, we believe everyone deserves an opportunity to build
-              a meaningful career. We make finding the right job and discovering
-              the right talent simpler, smarter, and more accessible.
+            <p className="max-w-xl text-[15px] leading-8 text-[#777980] sm:text-base dark:text-[#A5A5A2] lg:pb-2">
+              At JobSphere, we believe everyone deserves an opportunity to
+              build a meaningful career. We make finding the right job and
+              discovering the right talent simpler, smarter, and more
+              accessible.
             </p>
           </div>
         </div>
 
-        {/* Main about content */}
+        {/* Main About Content */}
         <div className="grid gap-5 lg:grid-cols-12">
-          {/* Main feature */}
+
+          {/* Main Feature */}
           <div className="group relative overflow-hidden rounded-3xl border border-[#D6D4CE] bg-white p-7 sm:p-10 lg:col-span-7 dark:border-[#383A40] dark:bg-[#191A1E]">
-            <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[#24252A]/[0.04] blur-3xl transition duration-500 group-hover:bg-[#24252A]/[0.08] dark:bg-white/[0.035] dark:group-hover:bg-white/[0.07]" />
+            <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#24252A]/[0.04] blur-3xl transition duration-500 group-hover:bg-[#24252A]/[0.08] dark:bg-white/[0.035] dark:group-hover:bg-white/[0.07]" />
 
             <div className="relative flex h-full flex-col justify-between gap-16">
               <div>
@@ -115,7 +143,7 @@ export default function AboutUs() {
                   WHO WE ARE
                 </span>
 
-                <h3 className="mt-4 max-w-lg text-3xl leading-tight font-bold tracking-[-1.2px] text-[#24252A] sm:text-4xl dark:text-[#F1EEE6]">
+                <h3 className="mt-4 max-w-lg text-3xl font-bold leading-tight tracking-[-1.2px] text-[#24252A] sm:text-4xl dark:text-[#F1EEE6]">
                   Connecting People With Possibilities.
                 </h3>
 
@@ -140,8 +168,10 @@ export default function AboutUs() {
             </div>
           </div>
 
-          {/* Mission and vision */}
+          {/* Mission & Vision */}
           <div className="grid gap-5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+
+            {/* Mission */}
             <div className="rounded-3xl border border-[#D6D4CE] bg-white p-7 sm:p-8 dark:border-[#383A40] dark:bg-[#191A1E]">
               <div className="mb-6 flex items-center justify-between">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F1F0EB] dark:bg-[#24252A]">
@@ -150,6 +180,7 @@ export default function AboutUs() {
                     className="text-[#565860] dark:text-[#E5E2D9]"
                   />
                 </div>
+
                 <span className="font-[family-name:var(--font-space-mono)] text-xs text-[#92939A]">
                   01 / MISSION
                 </span>
@@ -165,6 +196,7 @@ export default function AboutUs() {
               </p>
             </div>
 
+            {/* Vision */}
             <div className="rounded-3xl border border-[#D6D4CE] bg-white p-7 sm:p-8 dark:border-[#383A40] dark:bg-[#191A1E]">
               <div className="mb-6 flex items-center justify-between">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F1F0EB] dark:bg-[#24252A]">
@@ -173,6 +205,7 @@ export default function AboutUs() {
                     className="text-[#565860] dark:text-[#E5E2D9]"
                   />
                 </div>
+
                 <span className="font-[family-name:var(--font-space-mono)] text-xs text-[#92939A]">
                   02 / VISION
                 </span>
@@ -195,15 +228,20 @@ export default function AboutUs() {
           {stats.map((stat, index) => (
             <div
               key={stat.label}
-              className={`px-5 py-8 text-center sm:py-10 ${
-                index !== 3
-                  ? "border-r border-[#E4E2DC] dark:border-[#383A40]"
-                  : ""
-              } ${index < 2 ? "border-b border-[#E4E2DC] sm:border-b-0 dark:border-[#383A40]" : ""}`}
+              className={`border-[#E4E2DC] px-5 py-8 text-center dark:border-[#383A40] sm:py-10 ${
+                index % 2 === 0 ? "border-r" : ""
+              } ${
+                index < 2 ? "border-b sm:border-b-0" : ""
+              } ${
+                index === 1 ? "sm:border-r" : ""
+              } ${
+                index === 2 ? "sm:border-r" : ""
+              }`}
             >
               <h3 className="text-3xl font-bold tracking-[-1.5px] text-[#24252A] sm:text-4xl dark:text-[#F1EEE6]">
                 {stat.value}
               </h3>
+
               <p className="mt-2 font-[family-name:var(--font-space-mono)] text-[10px] font-bold tracking-wide text-[#888A91] sm:text-xs dark:text-[#A5A5A2]">
                 {stat.label}
               </p>
@@ -211,21 +249,22 @@ export default function AboutUs() {
           ))}
         </div>
 
-        {/* What makes us different */}
+        {/* Features */}
         <div className="mt-24">
           <div className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
               <span className="font-[family-name:var(--font-space-mono)] text-[11px] font-bold tracking-[2px] text-[#92939A]">
                 WHAT MAKES US DIFFERENT
               </span>
+
               <h3 className="mt-4 text-3xl font-bold tracking-[-1.5px] text-[#24252A] sm:text-4xl dark:text-[#F1EEE6]">
                 Built Around Your Growth.
               </h3>
             </div>
 
             <p className="max-w-md text-sm leading-7 text-[#777980] dark:text-[#A5A5A2]">
-              Everything we build is designed to make your career journey easier
-              and more rewarding.
+              Everything we build is designed to make your career journey
+              easier and more rewarding.
             </p>
           </div>
 
@@ -289,6 +328,7 @@ export default function AboutUs() {
             <ArrowUpRight size={17} />
           </Link>
         </div>
+
       </div>
     </section>
   )

@@ -266,9 +266,12 @@ function JobCard({ job }: { job: JobPost }) {
           </span>
 
           <div className="min-w-0">
-            <p className="truncate font-[family-name:var(--font-space-mono)] text-sm font-bold text-[#25262B] dark:text-[#EAE7DE]">
+            <Link
+              href={`/jobs/${job.id}`}
+              className="truncate font-[family-name:var(--font-space-mono)] text-xs font-bold text-[#25262B] transition-colors hover:text-[#7D9B78] dark:text-[#EAE7DE] dark:hover:text-[#7D9B78]"
+            >
               {job.title}
-            </p>
+            </Link>
 
             <p className="mt-1 truncate font-[family-name:var(--font-space-mono)] text-xs text-[#777980] dark:text-[#A5A5A2]">
               {job.category}
@@ -601,9 +604,12 @@ const ManageJobsPage = async ({
                         </span>
 
                         <div className="min-w-0">
-                          <p className="truncate font-[family-name:var(--font-space-mono)] text-xs font-bold text-[#25262B] dark:text-[#EAE7DE]">
+                          <Link
+                            href={`/jobs/${job.id}`}
+                            className="truncate font-[family-name:var(--font-space-mono)] text-xs font-bold text-[#25262B] transition-colors hover:text-[#7D9B78] dark:text-[#EAE7DE] dark:hover:text-[#7D9B78]"
+                          >
                             {job.title}
-                          </p>
+                          </Link>
                           <p className="mt-1 truncate font-[family-name:var(--font-space-mono)] text-[11px] text-[#777980] dark:text-[#A5A5A2]">
                             {job.category}
                           </p>
