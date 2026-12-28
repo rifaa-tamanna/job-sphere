@@ -188,6 +188,7 @@ export default function NewJobPage() {
       }
 
       const result = await createJob(jobData)
+      console.log("Created Job ID:", result.insertedId)
 
       if (
         result &&
