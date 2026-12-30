@@ -15,6 +15,7 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { getJobById } from "@/lib/api/jobs"
+import { ApplyJobButton } from "@/app/components/ApplyJobButton"
 
 interface JobDocument {
   _id: string | { $oid?: string }
@@ -159,6 +160,13 @@ const JobDetailsPage = async ({
   const salary = formatSalary(job.minSalary, job.maxSalary, job.salaryFrequency)
 
   const isActive = job.status?.toLowerCase() === "active"
+
+  const jobId =
+  typeof job._id === "string"
+    ? job._id
+    : job._id.$oid ?? ""
+
+const canApply = isActive && Boolean(jobId)
 
   return (
     <main
@@ -336,7 +344,7 @@ const JobDetailsPage = async ({
               />
             </div>
 
-            <Button
+            {/* <Button
               disabled
               className="mt-7 h-11 w-full rounded-lg bg-[#7D9B78] font-bold text-white opacity-70"
             >
@@ -345,7 +353,12 @@ const JobDetailsPage = async ({
 
             <p className="mt-3 text-center text-[10px] leading-5 text-[#92939A] dark:text-[#777980]">
               Job application functionality will be available soon.
-            </p>
+            </p> */}
+
+            <ApplyJobButton
+  jobId={jobId}
+  disabled={!canApply}
+/>
 
             <div className="mt-5 flex items-start gap-2 border-t border-[#E4E2DC] pt-4 dark:border-[#303137]">
               <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#7D9B78]" />
